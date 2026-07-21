@@ -1,0 +1,20 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Placeholder: after human merge to main, build immutable images tagged by git SHA.
+# Production deploy to the private cloud is expanded in a later tech story.
+
+jobs:
+  build-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image tags
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          echo "Would build erp-backend:${SHA} and erp-frontend:${SHA}"
+          echo "Do not use latest as the sole production version reference (ADR-009)."
